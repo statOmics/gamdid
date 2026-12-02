@@ -35,7 +35,7 @@
 #' @include topFeaturesSCE.R
 #'
 #' @aliases topFeatures topFeatures,SummarizedExperiment-method
-#'   topFeatures,QFeatures-method
+#' @aliases topFeatures,QFeatures-method
 #'
 #' @author Lucas Beerland
 #'

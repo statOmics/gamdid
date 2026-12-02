@@ -63,7 +63,7 @@
 #' @include compDistrSCE.R
 #'
 #' @aliases compDistr compDistr,SummarizedExperiment-method
-#'   compDistr,QFeatures-method
+#' @aliases compDistr,QFeatures-method
 #'
 #' @author Lucas Beerland
 #'

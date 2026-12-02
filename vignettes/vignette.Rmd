@@ -81,14 +81,14 @@ supported.
 
 # Installation
 
-To install the development version from GitHub:
+`gamdid` can be installed from Bioconductor with:
 
-```{r install_gh, eval=FALSE}
-if (!requireNamespace("remotes", quietly = TRUE)) {
-    install.packages("remotes")
+```{r install_bioc, eval=FALSE}
+if (!requireNamespace("BiocManager", quietly = TRUE)) {
+    install.packages("BiocManager")
 }
 
-remotes::install_github("statOmics/gamdid")
+BiocManager::install("gamdid")
 ```
 
 # Load packages
@@ -228,7 +228,7 @@ in the stagewise testing procedure after the original inference:
 it localizes *where* in the distribution the significant difference occurs.
 If you wish to use a different threshold, pass it via the `alpha` argument:
 
-```{r vis_alpha, eval=FALSE}
+```{r vis_alpha}
 visFit(pe_dd, feature = top_features[1], plot = "hist", alpha = 0.05)
 ```
 
@@ -246,8 +246,9 @@ visFit(pe_dd, feature = top_features[1], plot = "diff")
 
 `visFit` returns plot(s), so you can assign and reuse them:
 
-```{r vis_assign, eval=FALSE}
+```{r vis_assign}
 p <- visFit(pe_dd, feature = top_features[1], plot = "hist")
+class(p)
 ```
 
 # Multi-group analysis (more than two conditions)
@@ -291,7 +292,7 @@ columns, `_GAM`, `_msqrob2` and `_aggregated`, for the omnibus test and for
 every pairwise comparison. For the four levels of `Field` (six pairwise
 comparisons) this gives 3 x 7 = 21 columns per feature.
 
-```{r compDistr_multi_contrastwise, eval=FALSE}
+```{r compDistr_multi_contrastwise}
 pe_dd_multi_cw <- compDistr(
     object    = pe_multi,
     covariate = "Field",
@@ -328,8 +329,14 @@ topFeatures(pe_dd_multi, sort.by = "Field1_VS_Field2", n = 5)
 When `adjust = "none"` is used, `topFeatures` requires an explicit `sort.by`
 since there are multiple raw p-value columns with no unambiguous default:
 
-```{r topFeatures_multi_none, eval=FALSE}
-topFeatures(pe_dd_multi_none, sort.by = "omnibus_aggregated")
+```{r topFeatures_multi_none}
+pe_dd_multi_none <- compDistr(
+    object    = pe_multi,
+    covariate = "Field",
+    nuisance  = ~ (1 | Set),
+    adjust    = "none"
+)
+topFeatures(pe_dd_multi_none, sort.by = "omnibus_aggregated", n = 5)
 ```
 
 ## Visualization for multi-group comparisons

@@ -71,6 +71,7 @@ Collate:
     'compDistr-methods.R'
     'createCounts.R'
     'data-pe.R'
+    'gamdid-package.R'
     'pairwiseShapeTests.R'
     'topFeaturesSCE.R'
     'topFeatures-methods.R'

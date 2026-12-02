@@ -1,6 +1,6 @@
 #' gamdid: Differential distribution analysis for single cell proteomics
 #'
-#' `gamdid` detects differences in the full distribution (location and shape)
+#' `gamdid` detects differences in the distribution (location and shape)
 #' of features between groups in single cell proteomics data. Each feature's
 #' intensities are binned into a histogram and modelled with a Poisson
 #' generalized additive model (GAM) via \pkg{mgcv}; the resulting GAM p-value
